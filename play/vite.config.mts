@@ -7,7 +7,6 @@ import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
 import Inspect from 'vite-plugin-inspect'
 import mkcert from 'vite-plugin-mkcert'
 import glob from 'fast-glob'
-import VueMacros from 'unplugin-vue-macros/vite'
 import {
   epPackage,
   epRoot,
@@ -18,18 +17,13 @@ import {
 
 export default defineConfig(async ({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
-  let { dependencies } = getPackageDependencies(epPackage)
-  dependencies = dependencies.filter((dep) => !dep.startsWith('@types/')) // exclude dts deps
-  const optimizeDeps = await glob(['dayjs/(locale|plugin)/*.js'], {
-    cwd: path.resolve(projRoot, 'node_modules'),
-  })
 
   return {
     css: {
       preprocessorOptions: {
         scss: {
+          api: 'modern-compiler'
           // additionalData: `@use "/styles/custom.scss" as *;`,
-          silenceDeprecations: ['legacy-js-api'],
         },
       },
     },
@@ -54,14 +48,8 @@ export default defineConfig(async ({ mode }) => {
       sourcemap: true,
     },
     plugins: [
-      VueMacros({
-        setupComponent: false,
-        setupSFC: false,
-        plugins: {
-          vue: vue(),
-          vueJsx: vueJsx(),
-        },
-      }),
+      vue(),
+      vueJsx(),
       Components({
         include: `${__dirname}/**`,
         resolvers: ElementPlusResolver({
@@ -75,7 +63,7 @@ export default defineConfig(async ({ mode }) => {
     ],
 
     optimizeDeps: {
-      include: ['vue', '@vue/shared', ...dependencies, ...optimizeDeps],
+      // include: ['vue', '@vue/shared'],
     },
     esbuild: {
       target: 'chrome64',
