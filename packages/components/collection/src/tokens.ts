@@ -1,12 +1,12 @@
 import type { Ref } from 'vue'
 
-export type CollectionItem<T = Record<string, any>> = {
+export type CollectionItem = {
   ref: HTMLElement | null
-} & T
+} & Record<string, unknown>
 
 export type ElCollectionInjectionContext = {
   itemMap: Map<HTMLElement, CollectionItem>
-  getItems: <T>() => CollectionItem<T>[]
+  getItems: () => CollectionItem[]
   collectionRef: Ref<HTMLElement | undefined>
 }
 

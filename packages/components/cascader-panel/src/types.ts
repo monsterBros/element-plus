@@ -56,12 +56,11 @@ export interface Tag {
 }
 
 export interface ElCascaderPanelContext {
-  config: CascaderConfig
   expandingNode: CascaderNode | undefined
   checkedNodes: CascaderNode[]
   isHoverMenu: boolean
   initialLoaded: boolean
-  renderLabelFn: RenderLabel
+  renderLabelFn?: RenderLabel
   lazyLoad: (
     node?: CascaderNode,
     cb?: (dataList: CascaderOption[]) => void

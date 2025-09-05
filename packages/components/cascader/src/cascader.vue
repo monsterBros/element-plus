@@ -440,7 +440,7 @@ const togglePopperVisible = (visible?: boolean) => {
 
     if (visible) {
       updatePopperPosition()
-      nextTick(cascaderPanelRef.value?.scrollToExpandingNode)
+      nextTick(cascaderPanelRef.value!.scrollToExpandingNode)
     } else if (props.filterable) {
       syncPresentTextValue()
     }
